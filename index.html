@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#016EB4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AdLabs CRM" />
+  <title>Schramm AdLabs — CRM, Accounts & Leads Funnel</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #016EB4;
+      --primary-dark: #01548a;
+      --primary-light: #e6f2fa;
+      --accent: #0ea5e9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #d1fae5;
+      --warning: #f59e0b;
+      --warning-bg: #fef3c7;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --purple: #8b5cf6;
+      --purple-bg: #ede9fe;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(1, 110, 180, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar {
+      width: 250px;
+      background: #0b192c;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      padding: 20px 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 16px;
+    }
+    .brand img {
+      height: 36px;
+      max-width: 170px;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .brand-fallback {
+      display: none;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      color: #fff;
+    }
+    .brand-fallback span { color: #38bdf8; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 6px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(1,110,180,0.4); }
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-action {
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+    }
+    .side-action:hover { background: rgba(255,255,255,0.16); }
+
+    /* Main Content */
+    .main {
+      margin-left: 250px;
+      flex: 1;
+      padding: 24px 28px 90px;
+      width: calc(100% - 250px);
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .page-title h1 { font-size: 22px; font-weight: 800; color: var(--text); }
+    .page-title p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+    .kpi-card.green::before { background: var(--success); }
+    .kpi-card.amber::before { background: var(--warning); }
+    .kpi-card.red::before { background: var(--danger); }
+    .kpi-label { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 8px; color: var(--text); }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 15.5px; font-weight: 700; color: var(--text); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    /* Funnel Visual */
+    .funnel-wrap { display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 8px 0; }
+    .funnel-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .funnel-step:hover { transform: scale(1.015); }
+    .funnel-step.active-filter { outline: 3px solid #0f172a; }
+
+    /* Kanban */
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .kanban-col {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 220px;
+    }
+    .kanban-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    .lead-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .lead-card h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+    .lead-card p { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+    .lead-card select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 11.5px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      padding: 11px 12px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:hover td { background: #fafcff; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-blue { background: var(--primary-light); color: var(--primary); }
+    .b-green { background: var(--success-bg); color: #047857; }
+    .b-amber { background: var(--warning-bg); color: #b45309; }
+    .b-red { background: var(--danger-bg); color: #b91c1c; }
+    .b-purple { background: var(--purple-bg); color: #6d28d9; }
+    .b-gray { background: #e2e8f0; color: #334155; }
+
+    /* Tabs & Filters */
+    .pill-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Action Plan Checklist */
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .task-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); margin-top: 2px; cursor: pointer; }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .task-text { font-size: 13px; font-weight: 500; flex: 1; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal h3 { font-size: 17px; font-weight: 800; margin-bottom: 14px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+    /* Sections */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Mobile Bottom Nav */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #0b192c;
+      color: #fff;
+      padding: 12px 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mobile-header img { height: 28px; background: #fff; padding: 3px 6px; border-radius: 6px; }
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      z-index: 40;
+      justify-content: space-around;
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    }
+    .m-nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .m-nav-btn.active { color: var(--primary); }
+    .m-nav-btn span.ico { font-size: 18px; }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .mobile-nav { display: flex; }
+      .main { margin-left: 0; width: 100%; padding: 16px 14px 90px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <img src="logo.png" alt="Schramm AdLabs" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';" />
+      <span class="brand-fallback" style="font-size:15px;">SCHRAMM <span>AdLabs</span></span>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn btn-sm btn-primary" onclick="exportBackup()">Backup</button>
+    </div>
+  </header>
+
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="logo.png" alt="Schramm AdLabs" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <div class="brand-fallback">SCHRAMM <span>AdLabs</span></div>
+    </div>
+    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</button>
+    <button class="nav-btn" data-tab="leads" onclick="switchTab('leads')">🎯 Leads & Funnel</button>
+    <button class="nav-btn" data-tab="accounts" onclick="switchTab('accounts')">💰 Accounts & Expenses</button>
+    <button class="nav-btn" data-tab="operations" onclick="switchTab('operations')">⚙️ Clients & Ops</button>
+    <button class="nav-btn" data-tab="more" onclick="switchTab('more')">🧩 Marketing, Hiring & Tools</button>
+
+    <div class="sidebar-footer">
+      <button class="side-action" onclick="exportCSV()">⬇️ Export Accounts CSV</button>
+      <button class="side-action" onclick="exportBackup()">💾 Backup JSON</button>
+      <label class="side-action" style="cursor:pointer;">
+        📂 Restore JSON
+        <input type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
+      </label>
+      <button class="side-action" style="color:#fca5a5;" onclick="resetData()">↺ Reset Default Data</button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main">
+
+    <!-- ================= DASHBOARD ================= -->
+    <section id="sec-dashboard" class="section active">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Schramm AdLabs CRM</h1>
+          <p>Internal Tracker • Income, Expenses, Leads Funnel & Operations</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-outline" onclick="openModal('leadModal')">+ Add Lead</button>
+          <button class="btn btn-primary" onclick="openModal('accountModal')">+ Income / Expense</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="dash-kpis"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Sales Funnel Snapshot</div>
+            <button class="btn btn-sm btn-outline" onclick="switchTab('leads')">Open Funnel →</button>
+          </div>
+          <div id="dash-funnel" class="funnel-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Financial Breakdown (₹)</div>
+            <button class="btn btn-sm btn-outline" onclick="switchTab('accounts')">View Accounts →</button>
+          </div>
+          <div id="dash-finance"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Overall Action Plan</div>
+          <button class="btn btn-sm btn-primary" onclick="openModal('taskModal')">+ Add Task</button>
+        </div>
+        <div class="pill-tabs" id="task-filters"></div>
+        <div id="task-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= LEADS & FUNNEL ================= -->
+    <section id="sec-leads" class="section">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Leads & Sales Funnel</h1>
+          <p>Track prospects from research to closed retainer</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-outline" id="toggleLeadViewBtn" onclick="toggleLeadView()">Switch to Table View</button>
+          <button class="btn btn-primary" onclick="openModal('leadModal')">+ Add Lead</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Interactive Pipeline Funnel (Click stage to filter)</div>
+          <button class="btn btn-sm btn-outline" onclick="setFunnelFilter('All')">Show All</button>
+        </div>
+        <div id="leads-funnel" class="funnel-wrap"></div>
+      </div>
+
+      <div id="leads-kanban" class="kanban-grid"></div>
+
+      <div id="leads-table-card" class="card" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Activity</th>
+                <th>Stage</th>
+                <th>One-time (₹)</th>
+                <th>Retainer (₹)</th>
+                <th>Action Plan</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leads-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACCOUNTS ================= -->
+    <section id="sec-accounts" class="section">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Accounts — Income & Expenses</h1>
+          <p>Client billing, pending receivables, expenses & monthly net</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-outline" onclick="exportCSV()">⬇️ Export CSV</button>
+          <button class="btn btn-primary" onclick="openModal('accountModal')">+ Add Entry</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="acc-kpis"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Transactions Ledger</div>
+          <div class="pill-tabs" style="margin:0;">
+            <button class="pill active" onclick="setAccFilter('All', this)">All</button>
+            <button class="pill" onclick="setAccFilter('Income', this)">Income</button>
+            <button class="pill" onclick="setAccFilter('Expense', this)">Expense</button>
+            <button class="pill" onclick="setAccFilter('Pending', this)">Pending Only</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Client / Vendor</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Monthly (₹)</th>
+                <th>One-time (₹)</th>
+                <th>Recd / Paid (₹)</th>
+                <th>Pending (₹)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="acc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Month-wise Financial Summary (Nov 2026 – Oct 2027)</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Monthly Inc (₹)</th>
+                <th>One-time Inc (₹)</th>
+                <th>Total Inc (₹)</th>
+                <th>Received (₹)</th>
+                <th>Pending (₹)</th>
+                <th>Expenses (₹)</th>
+                <th>Net (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="month-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OPERATIONS ================= -->
+    <section id="sec-operations" class="section">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Clients & Operations</h1>
+          <p>Active deliverables, SEO reports & ongoing retainers</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('opsModal')">+ Add Client</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Work Done</th>
+                <th>Action Plan</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody id="ops-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MORE (MARKETING, HIRING, TOOLS) ================= -->
+    <section id="sec-more" class="section">
+      <div class="topbar">
+        <div class="page-title">
+          <h1>Marketing, Hiring & Tools</h1>
+          <p>Internal agency growth, recruitment & tech stack</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Marketing Tracker</div>
+          <button class="btn btn-sm btn-primary" onclick="openModal('mktModal')">+ Add Activity</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Activity</th><th>Channel</th><th>Status</th><th>Action Plan</th><th>Delete</th></tr>
+            </thead>
+            <tbody id="mkt-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Hiring Tracker</div>
+            <button class="btn btn-sm btn-primary" onclick="openModal('hireModal')">+ Add Role</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Role</th><th>Status</th><th>Action Plan</th></tr></thead>
+              <tbody id="hire-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Tools & Systems</div>
+            <button class="btn btn-sm btn-primary" onclick="openModal('toolModal')">+ Add Tool</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tool</th><th>Status</th><th>Action Plan</th></tr></thead>
+              <tbody id="tool-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav">
+    <button class="m-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ico">📊</span>Home</button>
+    <button class="m-nav-btn" data-tab="leads" onclick="switchTab('leads')"><span class="ico">🎯</span>Leads</button>
+    <button class="m-nav-btn" data-tab="accounts" onclick="switchTab('accounts')"><span class="ico">💰</span>Accounts</button>
+    <button class="m-nav-btn" data-tab="operations" onclick="switchTab('operations')"><span class="ico">⚙️</span>Ops</button>
+    <button class="m-nav-btn" data-tab="more" onclick="switchTab('more')"><span class="ico">🧩</span>More</button>
+  </nav>
+
+  <!-- ================= MODALS ================= -->
+  <!-- Add Lead Modal -->
+  <div class="modal-backdrop" id="leadModal">
+    <div class="modal">
+      <h3>Add New Lead</h3>
+      <div class="form-group"><label>Company Name *</label><input id="l-company" placeholder="e.g. Acme Corp" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Activity</label><input id="l-activity" placeholder="Quote sent / Meeting" /></div>
+        <div class="form-group"><label>Funnel Stage</label>
+          <select id="l-stage">
+            <option>Lead Research</option>
+            <option>Audit Sent</option>
+            <option>Quote Sent</option>
+            <option>Meeting Planned</option>
+            <option>Won</option>
+            <option>Lost</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>One-time Value (₹)</label><input id="l-onetime" type="number" value="0" /></div>
+        <div class="form-group"><label>Monthly Retainer (₹)</label><input id="l-retainer" type="number" value="0" /></div>
+      </div>
+      <div class="form-group"><label>Action Plan / Next Step</label><input id="l-action" placeholder="Follow up on quote" /></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('leadModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveLead()">Save Lead</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Income / Expense Modal -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal">
+      <h3>Add Income / Expense</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Type</label>
+          <select id="a-type">
+            <option value="Income">Income (Client)</option>
+            <option value="Expense">Expense (Vendor/Tool)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Date</label><input id="a-date" type="date" value="2026-12-17" /></div>
+      </div>
+      <div class="form-group"><label>Client / Vendor Name *</label><input id="a-client" placeholder="e.g. Schramm Logistics / Hosting" /></div>
+      <div class="form-group"><label>Description</label><input id="a-desc" placeholder="SEO Monthly / Ad Spend" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Monthly Amount (₹)</label><input id="a-monthly" type="number" value="0" /></div>
+        <div class="form-group"><label>One-time Amount (₹)</label><input id="a-onetime" type="number" value="0" /></div>
+      </div>
+      <div class="form-group"><label>Received / Paid So Far (₹)</label><input id="a-received" type="number" value="0" /></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('accountModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveAccount()">Save Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal">
+      <h3>Add Action Plan Task</h3>
+      <div class="form-group"><label>Section</label>
+        <select id="t-section">
+          <option>Business Development</option><option>Marketing</option><option>Operations</option><option>Accounts</option><option>Hiring</option><option>Tools & Systems</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Task *</label><input id="t-text" placeholder="Describe action item..." /></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('taskModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveTask()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Ops Modal -->
+  <div class="modal-backdrop" id="opsModal">
+    <div class="modal">
+      <h3>Add Client Operation</h3>
+      <div class="form-group"><label>Client Name *</label><input id="o-client" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Service</label><input id="o-service" placeholder="SEO / Social Media" /></div>
+        <div class="form-group"><label>Status</label>
+          <select id="o-status"><option>Ongoing</option><option>Done</option><option>Planned</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Work Done</label><input id="o-work" /></div>
+      <div class="form-group"><label>Action Plan</label><input id="o-action" /></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('opsModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveOps()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Marketing Modal -->
+  <div class="modal-backdrop" id="mktModal">
+    <div class="modal">
+      <h3>Add Marketing Activity</h3>
+      <div class="form-group"><label>Activity *</label><input id="m-act" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Channel</label><input id="m-chan" /></div>
+        <div class="form-group"><label>Status</label>
+          <select id="m-stat"><option>Planned</option><option>In progress</option><option>Done</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label>Action Plan</label><input id="m-plan" /></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('mktModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveMkt()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Hiring Modal -->
+  <div class="modal-backdrop" id="hireModal">
+    <div class="modal">
+      <h3>Add Hiring Role</h3>
+      <div class="form-group"><label>Role *</label><input id="h-role" /></div>
+      <div class="form-group"><label>Status</label><select id="h-stat"><option>On hold</option><option>Open</option><option>Interviewing</option><option>Hired</option></select></div>
+      <div class="form-group"><label>Action Plan</label><input id="h-plan" /></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('hireModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveHire()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Tool Modal -->
+  <div class="modal-backdrop" id="toolModal">
+    <div class="modal">
+      <h3>Add Tool / System</h3>
+      <div class="form-group"><label>Tool Name *</label><input id="tl-name" /></div>
+      <div class="form-group"><label>Status</label><select id="tl-stat"><option>To decide</option><option>Set up</option><option>Subscribed</option></select></div>
+      <div class="form-group"><label>Action Plan</label><input id="tl-plan" /></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('toolModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveTool()">Save</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const STORAGE_KEY = 'schramm_adlabs_crm_v1';
+  const STAGES = ['Lead Research', 'Audit Sent', 'Quote Sent', 'Meeting Planned', 'Won', 'Lost'];
+  const STAGE_COLORS = {
+    'Lead Research': '#64748b',
+    'Audit Sent': '#0ea5e9',
+    'Quote Sent': '#016EB4',
+    'Meeting Planned': '#8b5cf6',
+    'Won': '#10b981',
+    'Lost': '#ef4444'
+  };
+
+  const DEFAULT_DATA = {
+    tasks: [
+      { id: 1, section: 'Business Development', text: 'Follow up on all quotes & audit sent – this week', done: false },
+      { id: 2, section: 'Business Development', text: 'Meetings with Will Pack & Vertex Industrial – next week (7–12 Dec)', done: false },
+      { id: 3, section: 'Business Development', text: 'Make first contact with Zingale Basket', done: false },
+      { id: 4, section: 'Marketing', text: 'Finalise & print marketing material (pitch deck & brochure) – next week', done: false },
+      { id: 5, section: 'Marketing', text: 'Daily cold calling & emails', done: false },
+      { id: 6, section: 'Marketing', text: 'Company visits (walk-in / outdoor) and expo visit', done: false },
+      { id: 7, section: 'Marketing', text: 'Prepare December content calendar; post regularly on LinkedIn & Instagram', done: false },
+      { id: 8, section: 'Marketing', text: 'Update website & Google Business Profile; decide paid ads budget', done: false },
+      { id: 9, section: 'Operations', text: 'Share SEO reports with Schramm Logistics & Mega Engineering', done: false },
+      { id: 10, section: 'Operations', text: 'Rapidise – start SEO and continue social media posting', done: false },
+      { id: 11, section: 'Accounts', text: 'Raise invoices & track payments for Schramm Logistics, Rapidise, Mega Engineering, Oz Pilot & AVM', done: false },
+      { id: 12, section: 'Hiring', text: 'Finalise role (Intern or Executive) and post the opening', done: false },
+      { id: 13, section: 'Tools & Systems', text: 'Finalise Zoho Mail vs Google Workspace for Logistics & AdLabs', done: false },
+      { id: 14, section: 'Tools & Systems', text: 'Shortlist and finalise a bulk email marketing tool', done: false }
+    ],
+    leads: [
+      { id: 1, company: 'Amayara Interior', activity: 'Quote sent', stage: 'Quote Sent', onetime: 0, retainer: 0, action: 'Follow up on quote – this week' },
+      { id: 2, company: 'Red Apple Furniture', activity: 'Quote sent', stage: 'Quote Sent', onetime: 0, retainer: 0, action: 'Follow up on quote – this week' },
+      { id: 3, company: 'OZ Pilot Cars', activity: 'Quote sent', stage: 'Quote Sent', onetime: 0, retainer: 0, action: 'Follow up on quote – this week' },
+      { id: 4, company: 'Ekvira Cards', activity: 'Quote sent', stage: 'Quote Sent', onetime: 0, retainer: 0, action: 'Follow up on quote – this week' },
+      { id: 5, company: 'Mags BakeWorks', activity: 'Audit sent', stage: 'Audit Sent', onetime: 0, retainer: 0, action: 'Follow up on audit – this week' },
+      { id: 6, company: 'Zingale Basket', activity: 'Lead research', stage: 'Lead Research', onetime: 0, retainer: 0, action: 'Make first contact' },
+      { id: 7, company: 'Will Pack', activity: 'Meeting', stage: 'Meeting Planned', onetime: 0, retainer: 0, action: 'Meeting next week (7–12 Dec) – confirm date & time' },
+      { id: 8, company: 'Vertex Industrial Solutions', activity: 'Meeting', stage: 'Meeting Planned', onetime: 0, retainer: 0, action: 'Meeting next week (7–12 Dec) – confirm date & time' }
+    ],
+    accounts: [
+      { id: 1, client: 'Schramm Logistics', date: '2026-12-01', type: 'Income', desc: 'SEO / Social Media – monthly', monthly: 15000, onetime: 0, received: 0 },
+      { id: 2, client: 'Rapidise', date: '2026-12-01', type: 'Income', desc: 'SEO / Social Media – monthly', monthly: 15000, onetime: 0, received: 0 },
+      { id: 3, client: 'Mega Engineering', date: '2026-12-01', type: 'Income', desc: 'SEO – monthly', monthly: 15000, onetime: 0, received: 0 },
+      { id: 4, client: 'Oz Pilot', date: '2026-12-01', type: 'Income', desc: 'SEO & Social Media – monthly', monthly: 12000, onetime: 65000, received: 30000 },
+      { id: 5, client: 'AVM', date: '2026-12-01', type: 'Income', desc: 'SEO – monthly', monthly: 0, onetime: 0, received: 0 }
+    ],
+    operations: [
+      { id: 1, client: 'Schramm Logistics', service: 'SEO / Social Media', status: 'Done', work: 'On-page SEO, keyword tracking, GBP updates; monthly SEO ongoing', action: 'Share SEO report, continue social media posting' },
+      { id: 2, client: 'Rapidise', service: 'SEO / Social Media', status: 'Ongoing', work: 'Planning for SEO', action: 'Continue social media posting' },
+      { id: 3, client: 'Mega Engineering', service: 'SEO', status: 'Done', work: 'On-page SEO, keyword tracking, GBP updates; monthly SEO ongoing', action: 'Share SEO report' },
+      { id: 4, client: 'OZ Pilot', service: 'SEO / Social Media', status: 'Ongoing', work: 'Planning for SEO and Web development', action: 'Website Made' },
+      { id: 5, client: 'AVM', service: 'SEO', status: 'Planned', work: 'Onboarding', action: 'Kickoff SEO' }
+    ],
+    marketing: [
+      { id: 1, activity: 'Social media posting', channel: 'LinkedIn & Instagram', status: 'In progress', action: 'Post regularly as per plan' },
+      { id: 2, activity: 'Website & SEO', channel: 'schrammadlabs.com, GBP', status: 'In progress', action: 'Update website & Google Business Profile' },
+      { id: 3, activity: 'Portfolio / company profile & case studies', channel: 'Sales material', status: 'Planned', action: 'Prepare portfolio & case studies' },
+      { id: 4, activity: 'Pitch deck (PPT) & brochure', channel: 'Sales material', status: 'Planned', action: 'Finalise & print marketing material – next week' },
+      { id: 5, activity: 'Content calendar – December', channel: 'Social media', status: 'Planned', action: 'Prepare December calendar' },
+      { id: 6, activity: 'Paid ads for AdLabs', channel: 'Ads', status: 'Planned', action: 'Decide budget' },
+      { id: 7, activity: 'Cold calling / emails', channel: 'Outreach', status: 'In progress', action: 'Daily cold calling & emails' },
+      { id: 8, activity: 'Company visits (walk-in / outdoor)', channel: 'Field sales', status: 'Planned', action: 'Visit companies – plan areas to cover' },
+      { id: 9, activity: 'Expo visit', channel: 'Events', status: 'Planned', action: 'Visit expo and collect leads' }
+    ],
+    hiring: [
+      { id: 1, role: 'Intern or Executive', status: 'On hold', action: 'Finalise role and post the opening' }
+    ],
+    tools: [
+      { id: 1, tool: 'SEO tools – Google Analytics', status: 'Set up', action: 'Track client website traffic monthly' },
+      { id: 2, tool: 'Claude', status: 'Subscribed', action: 'Use for content, research & reports' },
+      { id: 3, tool: 'Microsoft 365', status: 'Subscribed', action: 'Use for documents, sheets & files' },
+      { id: 4, tool: 'Email: Zoho Mail vs Google Workspace', status: 'To decide', action: 'Finalise for Logistics & AdLabs' },
+      { id: 5, tool: 'Email marketing tool', status: 'To decide', action: 'Shortlist and finalise a bulk email tool' }
+    ]
+  };
+
+  let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_DATA);
+  let taskFilter = 'All';
+  let funnelFilter = 'All';
+  let accFilter = 'All';
+  let leadView = 'kanban';
+
+  const saveState = () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    renderAll();
+  };
+
+  const fmtINR = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+
+  function switchTab(tab) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + tab).classList.add('active');
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function calcFinance() {
+    let monthlyInc = 0, onetimeInc = 0, received = 0, expenses = 0;
+    state.accounts.forEach(a => {
+      const total = Number(a.monthly || 0) + Number(a.onetime || 0);
+      if (a.type === 'Income') {
+        monthlyInc += Number(a.monthly || 0);
+        onetimeInc += Number(a.onetime || 0);
+        received += Number(a.received || 0);
+      } else {
+        expenses += total;
+      }
+    });
+    const totalInc = monthlyInc + onetimeInc;
+    const pending = Math.max(0, totalInc - received);
+    return { monthlyInc, onetimeInc, totalInc, received, pending, expenses, net: totalInc - expenses };
+  }
+
+  function renderFunnel(containerId, clickable) {
+    const el = document.getElementById(containerId);
+    const activeStages = STAGES.filter(s => s !== 'Lost');
+    const widths = ['100%', '88%', '76%', '64%', '52%'];
+    el.innerHTML = activeStages.map((st, idx) => {
+      const count = state.leads.filter(l => l.stage === st).length;
+      const isSelected = clickable && funnelFilter === st;
+      return `<div class="funnel-step ${isSelected ? 'active-filter' : ''}"
+        style="width:${widths[idx]};background:${STAGE_COLORS[st]};"
+        ${clickable ? `onclick="setFunnelFilter('${st}')"` : ''}>
+        <span>${st}</span><span>${count}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function renderDashboard() {
+    const f = calcFinance();
+    document.getElementById('dash-kpis').innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Total Income</div><div class="kpi-val">${fmtINR(f.totalInc)}</div><div class="kpi-sub">Monthly: ${fmtINR(f.monthlyInc)}</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Received</div><div class="kpi-val">${fmtINR(f.received)}</div><div class="kpi-sub">Collected from clients</div></div>
+      <div class="kpi-card amber"><div class="kpi-label">Pending</div><div class="kpi-val">${fmtINR(f.pending)}</div><div class="kpi-sub">Awaiting payment</div></div>
+      <div class="kpi-card red"><div class="kpi-label">Total Expenses</div><div class="kpi-val">${fmtINR(f.expenses)}</div><div class="kpi-sub">Net: ${fmtINR(f.net)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active Leads</div><div class="kpi-val">${state.leads.length}</div><div class="kpi-sub">${state.operations.length} Active Clients</div></div>
+    `;
+
+    renderFunnel('dash-funnel', false);
+
+    const recPct = f.totalInc ? Math.round((f.received / f.totalInc) * 100) : 0;
+    document.getElementById('dash-finance').innerHTML = `
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:6px;">
+          <span>Collection Progress</span><span>${recPct}%</span>
+        </div>
+        <div style="height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;">
+          <div style="width:${recPct}%;height:100%;background:var(--success);"></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:10px;font-size:13px;">
+        <div style="display:flex;justify-content:space-between;"><span>Monthly Retainers</span><strong>${fmtINR(f.monthlyInc)}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>One-time Projects</span><strong>${fmtINR(f.onetimeInc)}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>Expenses</span><strong style="color:var(--danger);">${fmtINR(f.expenses)}</strong></div>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px;"><span>Net Position</span><strong style="color:var(--primary);">${fmtINR(f.net)}</strong></div>
+      </div>
+    `;
+
+    const sections = ['All', 'Business Development', 'Marketing', 'Operations', 'Accounts', 'Hiring', 'Tools & Systems'];
+    document.getElementById('task-filters').innerHTML = sections.map(sec =>
+      `<button class="pill ${taskFilter === sec ? 'active' : ''}" onclick="taskFilter='${sec}';renderDashboard();">${sec}</button>`
+    ).join('');
+
+    const filtered = state.tasks.filter(t => taskFilter === 'All' || t.section === taskFilter);
+    document.getElementById('task-list').innerHTML = filtered.map(t => `
+      <div class="task-item ${t.done ? 'done' : ''}">
+        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" />
+        <div class="task-text">${t.text}</div>
+        <span class="badge b-blue">${t.section}</span>
+        <button class="btn btn-sm btn-danger" onclick="deleteTask(${t.id})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function renderLeads() {
+    renderFunnel('leads-funnel', true);
+    const filtered = state.leads.filter(l => funnelFilter === 'All' || l.stage === funnelFilter);
+
+    // Kanban
+    const cols = funnelFilter === 'All' ? STAGES : [funnelFilter];
+    document.getElementById('leads-kanban').innerHTML = cols.map(st => {
+      const items = filtered.filter(l => l.stage === st);
+      return `<div class="kanban-col">
+        <div class="kanban-col-head"><span>${st}</span><span class="badge b-blue">${items.length}</span></div>
+        ${items.map(l => `
+          <div class="lead-card">
+            <h4>${l.company}</h4>
+            <p>${l.action || l.activity}</p>
+            ${(l.onetime || l.retainer) ? `<p style="color:var(--primary);font-weight:700;">1x: ${fmtINR(l.onetime)} • M: ${fmtINR(l.retainer)}</p>` : ''}
+            <select onchange="updateLeadStage(${l.id}, this.value)">
+              ${STAGES.map(s => `<option ${s === l.stage ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm btn-success" style="flex:1;" onclick="convertLeadToAccount(${l.id})">Won → Accounts</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteLead(${l.id})">✕</button>
+            </div>
+          </div>
+        `).join('') || '<p style="font-size:12px;color:var(--muted);">No leads</p>'}
+      </div>`;
+    }).join('');
+
+    // Table
+    document.getElementById('leads-tbody').innerHTML = filtered.map(l => `
+      <tr>
+        <td><strong>${l.company}</strong></td>
+        <td>${l.activity}</td>
+        <td>
+          <select onchange="updateLeadStage(${l.id}, this.value)" style="padding:5px;border-radius:6px;border:1px solid var(--border);">
+            ${STAGES.map(s => `<option ${s === l.stage ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+        </td>
+        <td>${fmtINR(l.onetime)}</td>
+        <td>${fmtINR(l.retainer)}</td>
+        <td>${l.action}</td>
+        <td>
+          <button class="btn btn-sm btn-success" onclick="convertLeadToAccount(${l.id})">Won</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteLead(${l.id})">✕</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function renderAccounts() {
+    const f = calcFinance();
+    document.getElementById('acc-kpis').innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Total Income</div><div class="kpi-val">${fmtINR(f.totalInc)}</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Received</div><div class="kpi-val">${fmtINR(f.received)}</div></div>
+      <div class="kpi-card amber"><div class="kpi-label">Pending</div><div class="kpi-val">${fmtINR(f.pending)}</div></div>
+      <div class="kpi-card red"><div class="kpi-label">Expenses</div><div class="kpi-val">${fmtINR(f.expenses)}</div></div>
+    `;
+
+    const filtered = state.accounts.filter(a => {
+      const total = Number(a.monthly || 0) + Number(a.onetime || 0);
+      const pend = Math.max(0, total - Number(a.received || 0));
+      if (accFilter === 'Income') return a.type === 'Income';
+      if (accFilter === 'Expense') return a.type === 'Expense';
+      if (accFilter === 'Pending') return a.type === 'Income' && pend > 0;
+      return true;
+    });
+
+    document.getElementById('acc-tbody').innerHTML = filtered.map(a => {
+      const total = Number(a.monthly || 0) + Number(a.onetime || 0);
+      const pend = Math.max(0, total - Number(a.received || 0));
+      return `<tr>
+        <td>${a.date}</td>
+        <td><strong>${a.client}</strong></td>
+        <td><span class="badge ${a.type === 'Income' ? 'b-green' : 'b-red'}">${a.type}</span></td>
+        <td>${a.desc}</td>
+        <td>${fmtINR(a.monthly)}</td>
+        <td>${fmtINR(a.onetime)}</td>
+        <td>${fmtINR(a.received)}</td>
+        <td style="font-weight:700;color:${pend > 0 ? 'var(--warning)' : 'var(--success)'};">${fmtINR(pend)}</td>
+        <td style="white-space:nowrap;">
+          ${pend > 0 ? `<button class="btn btn-sm btn-success" onclick="recordPayment(${a.id})">+ Pay</button>` : '<span class="badge b-green">Settled</span>'}
+          <button class="btn btn-sm btn-danger" onclick="deleteAccount(${a.id})">✕</button>
+        </td>
+      </tr>`;
+    }).join('');
+
+    // Month-wise Summary (Nov 2026 - Oct 2027)
+    const months = ['2026-11','2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06','2027-07','2027-08','2027-09','2027-10'];
+    document.getElementById('month-tbody').innerHTML = months.map(m => {
+      const rows = state.accounts.filter(a => (a.date || '').startsWith(m));
+      let mInc = 0, oInc = 0, rec = 0, exp = 0;
+      rows.forEach(r => {
+        if (r.type === 'Income') { mInc += +r.monthly; oInc += +r.onetime; rec += +r.received; }
+        else { exp += (+r.monthly + +r.onetime); }
+      });
+      const tot = mInc + oInc;
+      const pend = Math.max(0, tot - rec);
+      return `<tr>
+        <td><strong>${m}</strong></td><td>${fmtINR(mInc)}</td><td>${fmtINR(oInc)}</td><td>${fmtINR(tot)}</td>
+        <td>${fmtINR(rec)}</td><td>${fmtINR(pend)}</td><td>${fmtINR(exp)}</td><td><strong>${fmtINR(tot - exp)}</strong></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderOpsAndMore() {
+    document.getElementById('ops-tbody').innerHTML = state.operations.map(o => `
+      <tr>
+        <td><strong>${o.client}</strong></td>
+        <td>${o.service}</td>
+        <td><span class="badge ${o.status === 'Done' ? 'b-green' : o.status === 'Ongoing' ? 'b-blue' : 'b-gray'}">${o.status}</span></td>
+        <td>${o.work}</td>
+        <td>${o.action}</td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteItem('operations', ${o.id})">✕</button></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('mkt-tbody').innerHTML = state.marketing.map(m => `
+      <tr>
+        <td><strong>${m.activity}</strong></td>
+        <td>${m.channel}</td>
+        <td><span class="badge ${m.status === 'In progress' ? 'b-blue' : m.status === 'Done' ? 'b-green' : 'b-amber'}">${m.status}</span></td>
+        <td>${m.action}</td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteItem('marketing', ${m.id})">✕</button></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('hire-tbody').innerHTML = state.hiring.map(h => `
+      <tr><td><strong>${h.role}</strong></td><td><span class="badge b-amber">${h.status}</span></td><td>${h.action}</td></tr>
+    `).join('');
+
+    document.getElementById('tool-tbody').innerHTML = state.tools.map(t => `
+      <tr><td><strong>${t.tool}</strong></td><td><span class="badge ${t.status === 'To decide' ? 'b-amber' : 'b-green'}">${t.status}</span></td><td>${t.action}</td></tr>
+    `).join('');
+  }
+
+  function renderAll() {
+    renderDashboard();
+    renderLeads();
+    renderAccounts();
+    renderOpsAndMore();
+  }
+
+  // Actions
+  function toggleTask(id) { const t = state.tasks.find(x => x.id === id); if (t) t.done = !t.done; saveState(); }
+  function deleteTask(id) { state.tasks = state.tasks.filter(x => x.id !== id); saveState(); }
+  function saveTask() {
+    const text = document.getElementById('t-text').value.trim();
+    if (!text) return;
+    state.tasks.unshift({ id: Date.now(), section: document.getElementById('t-section').value, text, done: false });
+    document.getElementById('t-text').value = '';
+    closeModal('taskModal'); saveState();
+  }
+
+  function setFunnelFilter(st) { funnelFilter = st; renderLeads(); }
+  function toggleLeadView() {
+    leadView = leadView === 'kanban' ? 'table' : 'kanban';
+    document.getElementById('leads-kanban').style.display = leadView === 'kanban' ? 'grid' : 'none';
+    document.getElementById('leads-table-card').style.display = leadView === 'table' ? 'block' : 'none';
+    document.getElementById('toggleLeadViewBtn').textContent = leadView === 'kanban' ? 'Switch to Table View' : 'Switch to Kanban View';
+  }
+  function saveLead() {
+    const company = document.getElementById('l-company').value.trim();
+    if (!company) return;
+    state.leads.unshift({
+      id: Date.now(),
+      company,
+      activity: document.getElementById('l-activity').value || 'New Lead',
+      stage: document.getElementById('l-stage').value,
+      onetime: Number(document.getElementById('l-onetime').value || 0),
+      retainer: Number(document.getElementById('l-retainer').value || 0),
+      action: document.getElementById('l-action').value || 'Initial follow-up'
+    });
+    document.getElementById('l-company').value = '';
+    closeModal('leadModal'); saveState();
+  }
+  function updateLeadStage(id, stage) {
+    const l = state.leads.find(x => x.id === id);
+    if (l) { l.stage = stage; saveState(); }
+  }
+  function deleteLead(id) { state.leads = state.leads.filter(x => x.id !== id); saveState(); }
+  function convertLeadToAccount(id) {
+    const l = state.leads.find(x => x.id === id);
+    if (!l) return;
+    l.stage = 'Won';
+    state.accounts.unshift({
+      id: Date.now(),
+      client: l.company,
+      date: new Date().toISOString().slice(0, 10),
+      type: 'Income',
+      desc: 'Converted from Lead Funnel',
+      monthly: l.retainer || 0,
+      onetime: l.onetime || 0,
+      received: 0
+    });
+    saveState();
+    alert(l.company + ' marked as Won and added to Accounts!');
+  }
+
+  function setAccFilter(f, btn) {
+    accFilter = f;
+    btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderAccounts();
+  }
+  function saveAccount() {
+    const client = document.getElementById('a-client').value.trim();
+    if (!client) return;
+    state.accounts.unshift({
+      id: Date.now(),
+      type: document.getElementById('a-type').value,
+      date: document.getElementById('a-date').value,
+      client,
+      desc: document.getElementById('a-desc').value || '-',
+      monthly: Number(document.getElementById('a-monthly').value || 0),
+      onetime: Number(document.getElementById('a-onetime').value || 0),
+      received: Number(document.getElementById('a-received').value || 0)
+    });
+    document.getElementById('a-client').value = '';
+    closeModal('accountModal'); saveState();
+  }
+  function recordPayment(id) {
+    const a = state.accounts.find(x => x.id === id);
+    if (!a) return;
+    const total = Number(a.monthly || 0) + Number(a.onetime || 0);
+    const pending = Math.max(0, total - Number(a.received || 0));
+    const amt = prompt(`Enter payment received for ${a.client} (Pending: ₹${pending}):`, pending);
+    if (amt !== null && !isNaN(Number(amt))) {
+      a.received = Number(a.received || 0) + Number(amt);
+      saveState();
+    }
+  }
+  function deleteAccount(id) { state.accounts = state.accounts.filter(x => x.id !== id); saveState(); }
+
+  function saveOps() {
+    const client = document.getElementById('o-client').value.trim();
+    if (!client) return;
+    state.operations.push({ id: Date.now(), client, service: document.getElementById('o-service').value, status: document.getElementById('o-status').value, work: document.getElementById('o-work').value, action: document.getElementById('o-action').value });
+    closeModal('opsModal'); saveState();
+  }
+  function saveMkt() {
+    const activity = document.getElementById('m-act').value.trim();
+    if (!activity) return;
+    state.marketing.push({ id: Date.now(), activity, channel: document.getElementById('m-chan').value, status: document.getElementById('m-stat').value, action: document.getElementById('m-plan').value });
+    closeModal('mktModal'); saveState();
+  }
+  function saveHire() {
+    const role = document.getElementById('h-role').value.trim();
+    if (!role) return;
+    state.hiring.push({ id: Date.now(), role, status: document.getElementById('h-stat').value, action: document.getElementById('h-plan').value });
+    closeModal('hireModal'); saveState();
+  }
+  function saveTool() {
+    const tool = document.getElementById('tl-name').value.trim();
+    if (!tool) return;
+    state.tools.push({ id: Date.now(), tool, status: document.getElementById('tl-stat').value, action: document.getElementById('tl-plan').value });
+    closeModal('toolModal'); saveState();
+  }
+  function deleteItem(key, id) { state[key] = state[key].filter(x => x.id !== id); saveState(); }
+
+  // Export & Backup
+  function exportCSV() {
+    const headers = ['Date','Client/Vendor','Type','Description','Monthly','One-time','Received/Paid','Pending'];
+    const rows = state.accounts.map(a => {
+      const pend = Math.max(0, (+a.monthly + +a.onetime) - +a.received);
+      return [a.date, `"${a.client}"`, a.type, `"${a.desc}"`, a.monthly, a.onetime, a.received, pend].join(',');
+    });
+    const blob = new Blob([headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = 'Schramm_AdLabs_Accounts.csv'; link.click();
+  }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = 'Schramm_AdLabs_CRM_Backup.json'; link.click();
+  }
+
+  function importBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        state = JSON.parse(reader.result);
+        saveState();
+        alert('Backup restored successfully!');
+      } catch { alert('Invalid JSON file.'); }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetData() {
+    if (confirm('Reset all data back to the original Excel tracker?')) {
+      state = structuredClone(DEFAULT_DATA);
+      saveState();
+    }
+  }
+
+  // Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    });
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
