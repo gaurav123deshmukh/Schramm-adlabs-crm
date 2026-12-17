@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#016EB4" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AdLabs CRM" />
-  <title>Schramm AdLabs — CRM, Accounts & Leads Funnel</title>
+  <meta name="apple-mobile-web-app-title" content="CRM" />
+  <title>CRM — Accounts & Leads Funnel</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +19,6 @@
       --primary: #016EB4;
       --primary-dark: #01548a;
       --primary-light: #e6f2fa;
-      --accent: #0ea5e9;
       --bg: #f4f7fb;
       --card: #ffffff;
       --text: #0f172a;
@@ -30,8 +30,6 @@
       --warning-bg: #fef3c7;
       --danger: #ef4444;
       --danger-bg: #fee2e2;
-      --purple: #8b5cf6;
-      --purple-bg: #ede9fe;
       --radius: 14px;
       --shadow: 0 4px 18px rgba(1, 110, 180, 0.07);
     }
@@ -61,27 +59,19 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 10px 20px;
+      justify-content: center;
+      padding: 8px 10px 18px;
       border-bottom: 1px solid rgba(255,255,255,0.1);
       margin-bottom: 16px;
     }
     .brand img {
-      height: 36px;
-      max-width: 170px;
+      height: 44px;
+      max-width: 195px;
       object-fit: contain;
       background: #fff;
-      padding: 4px 8px;
-      border-radius: 8px;
+      padding: 5px 10px;
+      border-radius: 10px;
     }
-    .brand-fallback {
-      display: none;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.4px;
-      color: #fff;
-    }
-    .brand-fallback span { color: #38bdf8; }
     .nav-btn {
       display: flex;
       align-items: center;
@@ -142,13 +132,20 @@
       margin-bottom: 22px;
     }
     .page-title h1 { font-size: 22px; font-weight: 800; color: var(--text); }
-    .page-title p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .page-title p { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .dash-logo {
+      height: 36px;
+      max-width: 190px;
+      object-fit: contain;
+      display: block;
+    }
     .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       padding: 10px 16px;
       border-radius: 10px;
@@ -164,6 +161,8 @@
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
     .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+    .btn-edit { background: var(--primary-light); color: var(--primary); }
+    .btn-edit:hover { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
 
@@ -229,7 +228,7 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
+      transition: transform 0.15s;
     }
     .funnel-step:hover { transform: scale(1.015); }
     .funnel-step.active-filter { outline: 3px solid #0f172a; }
@@ -297,6 +296,7 @@
       vertical-align: middle;
     }
     tr:hover td { background: #fafcff; }
+    .act-cell { white-space: nowrap; display: flex; gap: 5px; align-items: center; }
 
     /* Badges */
     .badge {
@@ -311,7 +311,6 @@
     .b-green { background: var(--success-bg); color: #047857; }
     .b-amber { background: var(--warning-bg); color: #b45309; }
     .b-red { background: var(--danger-bg); color: #b91c1c; }
-    .b-purple { background: var(--purple-bg); color: #6d28d9; }
     .b-gray { background: #e2e8f0; color: #334155; }
 
     /* Tabs & Filters */
@@ -331,12 +330,12 @@
     /* Action Plan Checklist */
     .task-item {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
       padding: 11px 12px;
       border-bottom: 1px solid var(--border);
     }
-    .task-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); margin-top: 2px; cursor: pointer; }
+    .task-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
     .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
     .task-text { font-size: 13px; font-weight: 500; flex: 1; }
 
@@ -365,7 +364,7 @@
     .modal h3 { font-size: 17px; font-weight: 800; margin-bottom: 14px; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group input, .form-group select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -388,11 +387,11 @@
       z-index: 30;
       background: #0b192c;
       color: #fff;
-      padding: 12px 16px;
+      padding: 10px 16px;
       justify-content: space-between;
       align-items: center;
     }
-    .mobile-header img { height: 28px; background: #fff; padding: 3px 6px; border-radius: 6px; }
+    .mobile-header img { height: 32px; max-width: 160px; object-fit: contain; background: #fff; padding: 3px 8px; border-radius: 8px; }
     .mobile-nav {
       display: none;
       position: fixed;
@@ -431,22 +430,18 @@
 </head>
 <body>
 
-  <!-- Mobile Top Header -->
+  <!-- Mobile Top Header (Logo Only) -->
   <header class="mobile-header">
-    <div style="display:flex;align-items:center;gap:8px;">
-      <img src="logo.png" alt="Schramm AdLabs" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';" />
-      <span class="brand-fallback" style="font-size:15px;">SCHRAMM <span>AdLabs</span></span>
-    </div>
+    <img src="logo.png" alt="Logo" />
     <div style="display:flex;gap:6px;">
       <button class="btn btn-sm btn-primary" onclick="exportBackup()">Backup</button>
     </div>
   </header>
 
-  <!-- Desktop Sidebar -->
+  <!-- Desktop Sidebar (Logo Only) -->
   <aside class="sidebar">
     <div class="brand">
-      <img src="logo.png" alt="Schramm AdLabs" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-      <div class="brand-fallback">SCHRAMM <span>AdLabs</span></div>
+      <img src="logo.png" alt="Logo" />
     </div>
     <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</button>
     <button class="nav-btn" data-tab="leads" onclick="switchTab('leads')">🎯 Leads & Funnel</button>
@@ -472,12 +467,12 @@
     <section id="sec-dashboard" class="section active">
       <div class="topbar">
         <div class="page-title">
-          <h1>Schramm AdLabs CRM</h1>
-          <p>Internal Tracker • Income, Expenses, Leads Funnel & Operations</p>
+          <img src="logo.png" alt="Logo" class="dash-logo" />
+          <p>Internal CRM • Income, Expenses, Leads Funnel & Operations</p>
         </div>
         <div class="top-actions">
-          <button class="btn btn-outline" onclick="openModal('leadModal')">+ Add Lead</button>
-          <button class="btn btn-primary" onclick="openModal('accountModal')">+ Income / Expense</button>
+          <button class="btn btn-outline" onclick="openLeadModal()">+ Add Lead</button>
+          <button class="btn btn-primary" onclick="openAccountModal()">+ Income / Expense</button>
         </div>
       </div>
 
@@ -504,7 +499,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">Overall Action Plan</div>
-          <button class="btn btn-sm btn-primary" onclick="openModal('taskModal')">+ Add Task</button>
+          <button class="btn btn-sm btn-primary" onclick="openTaskModal()">+ Add Task</button>
         </div>
         <div class="pill-tabs" id="task-filters"></div>
         <div id="task-list"></div>
@@ -520,7 +515,7 @@
         </div>
         <div class="top-actions">
           <button class="btn btn-outline" id="toggleLeadViewBtn" onclick="toggleLeadView()">Switch to Table View</button>
-          <button class="btn btn-primary" onclick="openModal('leadModal')">+ Add Lead</button>
+          <button class="btn btn-primary" onclick="openLeadModal()">+ Add Lead</button>
         </div>
       </div>
 
@@ -563,7 +558,7 @@
         </div>
         <div class="top-actions">
           <button class="btn btn-outline" onclick="exportCSV()">⬇️ Export CSV</button>
-          <button class="btn btn-primary" onclick="openModal('accountModal')">+ Add Entry</button>
+          <button class="btn btn-primary" onclick="openAccountModal()">+ Add Entry</button>
         </div>
       </div>
 
@@ -630,7 +625,7 @@
           <h1>Clients & Operations</h1>
           <p>Active deliverables, SEO reports & ongoing retainers</p>
         </div>
-        <button class="btn btn-primary" onclick="openModal('opsModal')">+ Add Client</button>
+        <button class="btn btn-primary" onclick="openOpsModal()">+ Add Client</button>
       </div>
       <div class="card">
         <div class="table-wrap">
@@ -642,7 +637,7 @@
                 <th>Status</th>
                 <th>Work Done</th>
                 <th>Action Plan</th>
-                <th>Delete</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="ops-tbody"></tbody>
@@ -663,12 +658,12 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">Marketing Tracker</div>
-          <button class="btn btn-sm btn-primary" onclick="openModal('mktModal')">+ Add Activity</button>
+          <button class="btn btn-sm btn-primary" onclick="openMktModal()">+ Add Activity</button>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Activity</th><th>Channel</th><th>Status</th><th>Action Plan</th><th>Delete</th></tr>
+              <tr><th>Activity</th><th>Channel</th><th>Status</th><th>Action Plan</th><th>Actions</th></tr>
             </thead>
             <tbody id="mkt-tbody"></tbody>
           </table>
@@ -679,11 +674,11 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">Hiring Tracker</div>
-            <button class="btn btn-sm btn-primary" onclick="openModal('hireModal')">+ Add Role</button>
+            <button class="btn btn-sm btn-primary" onclick="openHireModal()">+ Add Role</button>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Role</th><th>Status</th><th>Action Plan</th></tr></thead>
+              <thead><tr><th>Role</th><th>Status</th><th>Action Plan</th><th>Actions</th></tr></thead>
               <tbody id="hire-tbody"></tbody>
             </table>
           </div>
@@ -692,11 +687,11 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">Tools & Systems</div>
-            <button class="btn btn-sm btn-primary" onclick="openModal('toolModal')">+ Add Tool</button>
+            <button class="btn btn-sm btn-primary" onclick="openToolModal()">+ Add Tool</button>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Tool</th><th>Status</th><th>Action Plan</th></tr></thead>
+              <thead><tr><th>Tool</th><th>Status</th><th>Action Plan</th><th>Actions</th></tr></thead>
               <tbody id="tool-tbody"></tbody>
             </table>
           </div>
@@ -715,11 +710,12 @@
     <button class="m-nav-btn" data-tab="more" onclick="switchTab('more')"><span class="ico">🧩</span>More</button>
   </nav>
 
-  <!-- ================= MODALS ================= -->
-  <!-- Add Lead Modal -->
+  <!-- ================= MODALS (ADD & EDIT) ================= -->
+  <!-- Lead Modal -->
   <div class="modal-backdrop" id="leadModal">
     <div class="modal">
-      <h3>Add New Lead</h3>
+      <h3 id="leadModalTitle">Add New Lead</h3>
+      <input type="hidden" id="l-id" />
       <div class="form-group"><label>Company Name *</label><input id="l-company" placeholder="e.g. Acme Corp" /></div>
       <div class="form-row">
         <div class="form-group"><label>Activity</label><input id="l-activity" placeholder="Quote sent / Meeting" /></div>
@@ -746,10 +742,11 @@
     </div>
   </div>
 
-  <!-- Add Income / Expense Modal -->
+  <!-- Account Modal -->
   <div class="modal-backdrop" id="accountModal">
     <div class="modal">
-      <h3>Add Income / Expense</h3>
+      <h3 id="accountModalTitle">Add Income / Expense</h3>
+      <input type="hidden" id="a-id" />
       <div class="form-row">
         <div class="form-group"><label>Type</label>
           <select id="a-type">
@@ -759,7 +756,7 @@
         </div>
         <div class="form-group"><label>Date</label><input id="a-date" type="date" value="2026-12-17" /></div>
       </div>
-      <div class="form-group"><label>Client / Vendor Name *</label><input id="a-client" placeholder="e.g. Schramm Logistics / Hosting" /></div>
+      <div class="form-group"><label>Client / Vendor Name *</label><input id="a-client" placeholder="e.g. Client / Hosting" /></div>
       <div class="form-group"><label>Description</label><input id="a-desc" placeholder="SEO Monthly / Ad Spend" /></div>
       <div class="form-row">
         <div class="form-group"><label>Monthly Amount (₹)</label><input id="a-monthly" type="number" value="0" /></div>
@@ -773,10 +770,11 @@
     </div>
   </div>
 
-  <!-- Add Task Modal -->
+  <!-- Task Modal -->
   <div class="modal-backdrop" id="taskModal">
     <div class="modal">
-      <h3>Add Action Plan Task</h3>
+      <h3 id="taskModalTitle">Add Action Plan Task</h3>
+      <input type="hidden" id="t-id" />
       <div class="form-group"><label>Section</label>
         <select id="t-section">
           <option>Business Development</option><option>Marketing</option><option>Operations</option><option>Accounts</option><option>Hiring</option><option>Tools & Systems</option>
@@ -790,10 +788,11 @@
     </div>
   </div>
 
-  <!-- Add Ops Modal -->
+  <!-- Ops Modal -->
   <div class="modal-backdrop" id="opsModal">
     <div class="modal">
-      <h3>Add Client Operation</h3>
+      <h3 id="opsModalTitle">Add Client Operation</h3>
+      <input type="hidden" id="o-id" />
       <div class="form-group"><label>Client Name *</label><input id="o-client" /></div>
       <div class="form-row">
         <div class="form-group"><label>Service</label><input id="o-service" placeholder="SEO / Social Media" /></div>
@@ -810,10 +809,11 @@
     </div>
   </div>
 
-  <!-- Add Marketing Modal -->
+  <!-- Marketing Modal -->
   <div class="modal-backdrop" id="mktModal">
     <div class="modal">
-      <h3>Add Marketing Activity</h3>
+      <h3 id="mktModalTitle">Add Marketing Activity</h3>
+      <input type="hidden" id="m-id" />
       <div class="form-group"><label>Activity *</label><input id="m-act" /></div>
       <div class="form-row">
         <div class="form-group"><label>Channel</label><input id="m-chan" /></div>
@@ -829,10 +829,11 @@
     </div>
   </div>
 
-  <!-- Add Hiring Modal -->
+  <!-- Hiring Modal -->
   <div class="modal-backdrop" id="hireModal">
     <div class="modal">
-      <h3>Add Hiring Role</h3>
+      <h3 id="hireModalTitle">Add Hiring Role</h3>
+      <input type="hidden" id="h-id" />
       <div class="form-group"><label>Role *</label><input id="h-role" /></div>
       <div class="form-group"><label>Status</label><select id="h-stat"><option>On hold</option><option>Open</option><option>Interviewing</option><option>Hired</option></select></div>
       <div class="form-group"><label>Action Plan</label><input id="h-plan" /></div>
@@ -843,10 +844,11 @@
     </div>
   </div>
 
-  <!-- Add Tool Modal -->
+  <!-- Tool Modal -->
   <div class="modal-backdrop" id="toolModal">
     <div class="modal">
-      <h3>Add Tool / System</h3>
+      <h3 id="toolModalTitle">Add Tool / System</h3>
+      <input type="hidden" id="tl-id" />
       <div class="form-group"><label>Tool Name *</label><input id="tl-name" /></div>
       <div class="form-group"><label>Status</label><select id="tl-stat"><option>To decide</option><option>Set up</option><option>Subscribed</option></select></div>
       <div class="form-group"><label>Action Plan</label><input id="tl-plan" /></div>
@@ -858,7 +860,7 @@
   </div>
 
 <script>
-  const STORAGE_KEY = 'schramm_adlabs_crm_v1';
+  const STORAGE_KEY = 'schramm_adlabs_crm_v2';
   const STAGES = ['Lead Research', 'Audit Sent', 'Quote Sent', 'Meeting Planned', 'Won', 'Lost'];
   const STAGE_COLORS = {
     'Lead Research': '#64748b',
@@ -1029,6 +1031,7 @@
         <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" />
         <div class="task-text">${t.text}</div>
         <span class="badge b-blue">${t.section}</span>
+        <button class="btn btn-sm btn-edit" onclick="openTaskModal(${t.id})">✎</button>
         <button class="btn btn-sm btn-danger" onclick="deleteTask(${t.id})">✕</button>
       </div>
     `).join('');
@@ -1038,7 +1041,6 @@
     renderFunnel('leads-funnel', true);
     const filtered = state.leads.filter(l => funnelFilter === 'All' || l.stage === funnelFilter);
 
-    // Kanban
     const cols = funnelFilter === 'All' ? STAGES : [funnelFilter];
     document.getElementById('leads-kanban').innerHTML = cols.map(st => {
       const items = filtered.filter(l => l.stage === st);
@@ -1052,8 +1054,9 @@
             <select onchange="updateLeadStage(${l.id}, this.value)">
               ${STAGES.map(s => `<option ${s === l.stage ? 'selected' : ''}>${s}</option>`).join('')}
             </select>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm btn-success" style="flex:1;" onclick="convertLeadToAccount(${l.id})">Won → Accounts</button>
+            <div style="display:flex;gap:5px;">
+              <button class="btn btn-sm btn-edit" onclick="openLeadModal(${l.id})">✎</button>
+              <button class="btn btn-sm btn-success" style="flex:1;" onclick="convertLeadToAccount(${l.id})">Won → Acc</button>
               <button class="btn btn-sm btn-danger" onclick="deleteLead(${l.id})">✕</button>
             </div>
           </div>
@@ -1061,7 +1064,6 @@
       </div>`;
     }).join('');
 
-    // Table
     document.getElementById('leads-tbody').innerHTML = filtered.map(l => `
       <tr>
         <td><strong>${l.company}</strong></td>
@@ -1074,7 +1076,8 @@
         <td>${fmtINR(l.onetime)}</td>
         <td>${fmtINR(l.retainer)}</td>
         <td>${l.action}</td>
-        <td>
+        <td class="act-cell">
+          <button class="btn btn-sm btn-edit" onclick="openLeadModal(${l.id})">✎</button>
           <button class="btn btn-sm btn-success" onclick="convertLeadToAccount(${l.id})">Won</button>
           <button class="btn btn-sm btn-danger" onclick="deleteLead(${l.id})">✕</button>
         </td>
@@ -1112,14 +1115,14 @@
         <td>${fmtINR(a.onetime)}</td>
         <td>${fmtINR(a.received)}</td>
         <td style="font-weight:700;color:${pend > 0 ? 'var(--warning)' : 'var(--success)'};">${fmtINR(pend)}</td>
-        <td style="white-space:nowrap;">
+        <td class="act-cell">
+          <button class="btn btn-sm btn-edit" onclick="openAccountModal(${a.id})">✎</button>
           ${pend > 0 ? `<button class="btn btn-sm btn-success" onclick="recordPayment(${a.id})">+ Pay</button>` : '<span class="badge b-green">Settled</span>'}
           <button class="btn btn-sm btn-danger" onclick="deleteAccount(${a.id})">✕</button>
         </td>
       </tr>`;
     }).join('');
 
-    // Month-wise Summary (Nov 2026 - Oct 2027)
     const months = ['2026-11','2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06','2027-07','2027-08','2027-09','2027-10'];
     document.getElementById('month-tbody').innerHTML = months.map(m => {
       const rows = state.accounts.filter(a => (a.date || '').startsWith(m));
@@ -1145,7 +1148,10 @@
         <td><span class="badge ${o.status === 'Done' ? 'b-green' : o.status === 'Ongoing' ? 'b-blue' : 'b-gray'}">${o.status}</span></td>
         <td>${o.work}</td>
         <td>${o.action}</td>
-        <td><button class="btn btn-sm btn-danger" onclick="deleteItem('operations', ${o.id})">✕</button></td>
+        <td class="act-cell">
+          <button class="btn btn-sm btn-edit" onclick="openOpsModal(${o.id})">✎</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteItem('operations', ${o.id})">✕</button>
+        </td>
       </tr>
     `).join('');
 
@@ -1155,16 +1161,35 @@
         <td>${m.channel}</td>
         <td><span class="badge ${m.status === 'In progress' ? 'b-blue' : m.status === 'Done' ? 'b-green' : 'b-amber'}">${m.status}</span></td>
         <td>${m.action}</td>
-        <td><button class="btn btn-sm btn-danger" onclick="deleteItem('marketing', ${m.id})">✕</button></td>
+        <td class="act-cell">
+          <button class="btn btn-sm btn-edit" onclick="openMktModal(${m.id})">✎</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteItem('marketing', ${m.id})">✕</button>
+        </td>
       </tr>
     `).join('');
 
     document.getElementById('hire-tbody').innerHTML = state.hiring.map(h => `
-      <tr><td><strong>${h.role}</strong></td><td><span class="badge b-amber">${h.status}</span></td><td>${h.action}</td></tr>
+      <tr>
+        <td><strong>${h.role}</strong></td>
+        <td><span class="badge b-amber">${h.status}</span></td>
+        <td>${h.action}</td>
+        <td class="act-cell">
+          <button class="btn btn-sm btn-edit" onclick="openHireModal(${h.id})">✎</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteItem('hiring', ${h.id})">✕</button>
+        </td>
+      </tr>
     `).join('');
 
     document.getElementById('tool-tbody').innerHTML = state.tools.map(t => `
-      <tr><td><strong>${t.tool}</strong></td><td><span class="badge ${t.status === 'To decide' ? 'b-amber' : 'b-green'}">${t.status}</span></td><td>${t.action}</td></tr>
+      <tr>
+        <td><strong>${t.tool}</strong></td>
+        <td><span class="badge ${t.status === 'To decide' ? 'b-amber' : 'b-green'}">${t.status}</span></td>
+        <td>${t.action}</td>
+        <td class="act-cell">
+          <button class="btn btn-sm btn-edit" onclick="openToolModal(${t.id})">✎</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteItem('tools', ${t.id})">✕</button>
+        </td>
+      </tr>
     `).join('');
   }
 
@@ -1175,17 +1200,63 @@
     renderOpsAndMore();
   }
 
-  // Actions
-  function toggleTask(id) { const t = state.tasks.find(x => x.id === id); if (t) t.done = !t.done; saveState(); }
-  function deleteTask(id) { state.tasks = state.tasks.filter(x => x.id !== id); saveState(); }
+  // ================= OPEN & SAVE MODALS (ADD + EDIT) =================
+  function openTaskModal(id = null) {
+    const t = id ? state.tasks.find(x => x.id === id) : null;
+    document.getElementById('taskModalTitle').textContent = t ? 'Edit Task' : 'Add Action Plan Task';
+    document.getElementById('t-id').value = t ? t.id : '';
+    document.getElementById('t-section').value = t ? t.section : 'Business Development';
+    document.getElementById('t-text').value = t ? t.text : '';
+    openModal('taskModal');
+  }
   function saveTask() {
     const text = document.getElementById('t-text').value.trim();
     if (!text) return;
-    state.tasks.unshift({ id: Date.now(), section: document.getElementById('t-section').value, text, done: false });
-    document.getElementById('t-text').value = '';
+    const id = document.getElementById('t-id').value;
+    const section = document.getElementById('t-section').value;
+    if (id) {
+      const t = state.tasks.find(x => x.id == id);
+      if (t) { t.section = section; t.text = text; }
+    } else {
+      state.tasks.unshift({ id: Date.now(), section, text, done: false });
+    }
     closeModal('taskModal'); saveState();
   }
+  function toggleTask(id) { const t = state.tasks.find(x => x.id === id); if (t) t.done = !t.done; saveState(); }
+  function deleteTask(id) { state.tasks = state.tasks.filter(x => x.id !== id); saveState(); }
 
+  function openLeadModal(id = null) {
+    const l = id ? state.leads.find(x => x.id === id) : null;
+    document.getElementById('leadModalTitle').textContent = l ? 'Edit Lead' : 'Add New Lead';
+    document.getElementById('l-id').value = l ? l.id : '';
+    document.getElementById('l-company').value = l ? l.company : '';
+    document.getElementById('l-activity').value = l ? l.activity : '';
+    document.getElementById('l-stage').value = l ? l.stage : 'Lead Research';
+    document.getElementById('l-onetime').value = l ? l.onetime : 0;
+    document.getElementById('l-retainer').value = l ? l.retainer : 0;
+    document.getElementById('l-action').value = l ? l.action : '';
+    openModal('leadModal');
+  }
+  function saveLead() {
+    const company = document.getElementById('l-company').value.trim();
+    if (!company) return;
+    const id = document.getElementById('l-id').value;
+    const payload = {
+      company,
+      activity: document.getElementById('l-activity').value || 'New Lead',
+      stage: document.getElementById('l-stage').value,
+      onetime: Number(document.getElementById('l-onetime').value || 0),
+      retainer: Number(document.getElementById('l-retainer').value || 0),
+      action: document.getElementById('l-action').value || 'Initial follow-up'
+    };
+    if (id) {
+      const l = state.leads.find(x => x.id == id);
+      if (l) Object.assign(l, payload);
+    } else {
+      state.leads.unshift({ id: Date.now(), ...payload });
+    }
+    closeModal('leadModal'); saveState();
+  }
   function setFunnelFilter(st) { funnelFilter = st; renderLeads(); }
   function toggleLeadView() {
     leadView = leadView === 'kanban' ? 'table' : 'kanban';
@@ -1193,25 +1264,7 @@
     document.getElementById('leads-table-card').style.display = leadView === 'table' ? 'block' : 'none';
     document.getElementById('toggleLeadViewBtn').textContent = leadView === 'kanban' ? 'Switch to Table View' : 'Switch to Kanban View';
   }
-  function saveLead() {
-    const company = document.getElementById('l-company').value.trim();
-    if (!company) return;
-    state.leads.unshift({
-      id: Date.now(),
-      company,
-      activity: document.getElementById('l-activity').value || 'New Lead',
-      stage: document.getElementById('l-stage').value,
-      onetime: Number(document.getElementById('l-onetime').value || 0),
-      retainer: Number(document.getElementById('l-retainer').value || 0),
-      action: document.getElementById('l-action').value || 'Initial follow-up'
-    });
-    document.getElementById('l-company').value = '';
-    closeModal('leadModal'); saveState();
-  }
-  function updateLeadStage(id, stage) {
-    const l = state.leads.find(x => x.id === id);
-    if (l) { l.stage = stage; saveState(); }
-  }
+  function updateLeadStage(id, stage) { const l = state.leads.find(x => x.id === id); if (l) { l.stage = stage; saveState(); } }
   function deleteLead(id) { state.leads = state.leads.filter(x => x.id !== id); saveState(); }
   function convertLeadToAccount(id) {
     const l = state.leads.find(x => x.id === id);
@@ -1231,17 +1284,24 @@
     alert(l.company + ' marked as Won and added to Accounts!');
   }
 
-  function setAccFilter(f, btn) {
-    accFilter = f;
-    btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    renderAccounts();
+  function openAccountModal(id = null) {
+    const a = id ? state.accounts.find(x => x.id === id) : null;
+    document.getElementById('accountModalTitle').textContent = a ? 'Edit Entry' : 'Add Income / Expense';
+    document.getElementById('a-id').value = a ? a.id : '';
+    document.getElementById('a-type').value = a ? a.type : 'Income';
+    document.getElementById('a-date').value = a ? a.date : new Date().toISOString().slice(0, 10);
+    document.getElementById('a-client').value = a ? a.client : '';
+    document.getElementById('a-desc').value = a ? a.desc : '';
+    document.getElementById('a-monthly').value = a ? a.monthly : 0;
+    document.getElementById('a-onetime').value = a ? a.onetime : 0;
+    document.getElementById('a-received').value = a ? a.received : 0;
+    openModal('accountModal');
   }
   function saveAccount() {
     const client = document.getElementById('a-client').value.trim();
     if (!client) return;
-    state.accounts.unshift({
-      id: Date.now(),
+    const id = document.getElementById('a-id').value;
+    const payload = {
       type: document.getElementById('a-type').value,
       date: document.getElementById('a-date').value,
       client,
@@ -1249,9 +1309,20 @@
       monthly: Number(document.getElementById('a-monthly').value || 0),
       onetime: Number(document.getElementById('a-onetime').value || 0),
       received: Number(document.getElementById('a-received').value || 0)
-    });
-    document.getElementById('a-client').value = '';
+    };
+    if (id) {
+      const a = state.accounts.find(x => x.id == id);
+      if (a) Object.assign(a, payload);
+    } else {
+      state.accounts.unshift({ id: Date.now(), ...payload });
+    }
     closeModal('accountModal'); saveState();
+  }
+  function setAccFilter(f, btn) {
+    accFilter = f;
+    btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderAccounts();
   }
   function recordPayment(id) {
     const a = state.accounts.find(x => x.id === id);
@@ -1266,30 +1337,101 @@
   }
   function deleteAccount(id) { state.accounts = state.accounts.filter(x => x.id !== id); saveState(); }
 
+  function openOpsModal(id = null) {
+    const o = id ? state.operations.find(x => x.id === id) : null;
+    document.getElementById('opsModalTitle').textContent = o ? 'Edit Client Operation' : 'Add Client Operation';
+    document.getElementById('o-id').value = o ? o.id : '';
+    document.getElementById('o-client').value = o ? o.client : '';
+    document.getElementById('o-service').value = o ? o.service : '';
+    document.getElementById('o-status').value = o ? o.status : 'Ongoing';
+    document.getElementById('o-work').value = o ? o.work : '';
+    document.getElementById('o-action').value = o ? o.action : '';
+    openModal('opsModal');
+  }
   function saveOps() {
     const client = document.getElementById('o-client').value.trim();
     if (!client) return;
-    state.operations.push({ id: Date.now(), client, service: document.getElementById('o-service').value, status: document.getElementById('o-status').value, work: document.getElementById('o-work').value, action: document.getElementById('o-action').value });
+    const id = document.getElementById('o-id').value;
+    const payload = { client, service: document.getElementById('o-service').value, status: document.getElementById('o-status').value, work: document.getElementById('o-work').value, action: document.getElementById('o-action').value };
+    if (id) {
+      const o = state.operations.find(x => x.id == id);
+      if (o) Object.assign(o, payload);
+    } else {
+      state.operations.push({ id: Date.now(), ...payload });
+    }
     closeModal('opsModal'); saveState();
+  }
+
+  function openMktModal(id = null) {
+    const m = id ? state.marketing.find(x => x.id === id) : null;
+    document.getElementById('mktModalTitle').textContent = m ? 'Edit Marketing Activity' : 'Add Marketing Activity';
+    document.getElementById('m-id').value = m ? m.id : '';
+    document.getElementById('m-act').value = m ? m.activity : '';
+    document.getElementById('m-chan').value = m ? m.channel : '';
+    document.getElementById('m-stat').value = m ? m.status : 'Planned';
+    document.getElementById('m-plan').value = m ? m.action : '';
+    openModal('mktModal');
   }
   function saveMkt() {
     const activity = document.getElementById('m-act').value.trim();
     if (!activity) return;
-    state.marketing.push({ id: Date.now(), activity, channel: document.getElementById('m-chan').value, status: document.getElementById('m-stat').value, action: document.getElementById('m-plan').value });
+    const id = document.getElementById('m-id').value;
+    const payload = { activity, channel: document.getElementById('m-chan').value, status: document.getElementById('m-stat').value, action: document.getElementById('m-plan').value };
+    if (id) {
+      const m = state.marketing.find(x => x.id == id);
+      if (m) Object.assign(m, payload);
+    } else {
+      state.marketing.push({ id: Date.now(), ...payload });
+    }
     closeModal('mktModal'); saveState();
+  }
+
+  function openHireModal(id = null) {
+    const h = id ? state.hiring.find(x => x.id === id) : null;
+    document.getElementById('hireModalTitle').textContent = h ? 'Edit Hiring Role' : 'Add Hiring Role';
+    document.getElementById('h-id').value = h ? h.id : '';
+    document.getElementById('h-role').value = h ? h.role : '';
+    document.getElementById('h-stat').value = h ? h.status : 'On hold';
+    document.getElementById('h-plan').value = h ? h.action : '';
+    openModal('hireModal');
   }
   function saveHire() {
     const role = document.getElementById('h-role').value.trim();
     if (!role) return;
-    state.hiring.push({ id: Date.now(), role, status: document.getElementById('h-stat').value, action: document.getElementById('h-plan').value });
+    const id = document.getElementById('h-id').value;
+    const payload = { role, status: document.getElementById('h-stat').value, action: document.getElementById('h-plan').value };
+    if (id) {
+      const h = state.hiring.find(x => x.id == id);
+      if (h) Object.assign(h, payload);
+    } else {
+      state.hiring.push({ id: Date.now(), ...payload });
+    }
     closeModal('hireModal'); saveState();
+  }
+
+  function openToolModal(id = null) {
+    const t = id ? state.tools.find(x => x.id === id) : null;
+    document.getElementById('toolModalTitle').textContent = t ? 'Edit Tool / System' : 'Add Tool / System';
+    document.getElementById('tl-id').value = t ? t.id : '';
+    document.getElementById('tl-name').value = t ? t.tool : '';
+    document.getElementById('tl-stat').value = t ? t.status : 'To decide';
+    document.getElementById('tl-plan').value = t ? t.action : '';
+    openModal('toolModal');
   }
   function saveTool() {
     const tool = document.getElementById('tl-name').value.trim();
     if (!tool) return;
-    state.tools.push({ id: Date.now(), tool, status: document.getElementById('tl-stat').value, action: document.getElementById('tl-plan').value });
+    const id = document.getElementById('tl-id').value;
+    const payload = { tool, status: document.getElementById('tl-stat').value, action: document.getElementById('tl-plan').value };
+    if (id) {
+      const t = state.tools.find(x => x.id == id);
+      if (t) Object.assign(t, payload);
+    } else {
+      state.tools.push({ id: Date.now(), ...payload });
+    }
     closeModal('toolModal'); saveState();
   }
+
   function deleteItem(key, id) { state[key] = state[key].filter(x => x.id !== id); saveState(); }
 
   // Export & Backup
@@ -1302,14 +1444,14 @@
     const blob = new Blob([headers.join(',') + '\n' + rows.join('\n')], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = url; link.download = 'Schramm_AdLabs_Accounts.csv'; link.click();
+    link.href = url; link.download = 'Accounts_Export.csv'; link.click();
   }
 
   function exportBackup() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = url; link.download = 'Schramm_AdLabs_CRM_Backup.json'; link.click();
+    link.href = url; link.download = 'CRM_Backup.json'; link.click();
   }
 
   function importBackup(e) {
@@ -1327,13 +1469,12 @@
   }
 
   function resetData() {
-    if (confirm('Reset all data back to the original Excel tracker?')) {
+    if (confirm('Reset all data back to the original tracker?')) {
       state = structuredClone(DEFAULT_DATA);
       saveState();
     }
   }
 
-  // Register PWA Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./service-worker.js').catch(() => {});
